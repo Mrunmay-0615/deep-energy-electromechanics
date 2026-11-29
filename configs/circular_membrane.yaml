@@ -1,0 +1,34 @@
+problem: circular_membrane
+geometry:
+  kind: cylinder
+  rmin: 0.0
+  rmax: 10.0
+  zmin: 0.0
+  zmax: 1.0
+  nx: 6
+  ny: 8
+  nz: 2
+  quadrature: gauss2
+material:
+  model: gent
+  mu: 10000.0
+  kappa: 10000000.0
+  eps: 44.27
+  im: 50.0
+  voltage: 4.0
+  body_force: [0.0, 0.0, -50.0]
+network:
+  architecture: dual
+  u_hidden_dims: [24, 24, 24]
+  phi_hidden_dims: [24, 24]
+  activation: tanh
+solver:
+  method: hybrid_adam_lbfgs
+  epochs: 50
+  lr_u: 0.003
+  lr_phi: 0.003
+  phi_steps_per_u: 1
+  lbfgs_steps: 15000
+  lbfgs_lr: 1.0
+  dtype: float64
+  seed: 42

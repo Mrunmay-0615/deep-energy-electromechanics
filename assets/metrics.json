@@ -1,0 +1,156 @@
+{
+  "environment": {
+    "python": "3.10.18",
+    "torch": "2.5.0",
+    "numpy": "2.0.1",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "processor": "arm",
+    "cuda_available": false,
+    "mps_available": true
+  },
+  "uniform_cube": {
+    "Im=3": {
+      "l2_rel_error_pct": 0.2636,
+      "max_rel_error_pct": 0.556,
+      "total_time_sec": 4.04
+    },
+    "Im=4": {
+      "l2_rel_error_pct": 0.6316,
+      "max_rel_error_pct": 1.3181,
+      "total_time_sec": 12.64
+    },
+    "Im=5": {
+      "l2_rel_error_pct": 0.5552,
+      "max_rel_error_pct": 1.0824,
+      "total_time_sec": 3.34
+    }
+  },
+  "pull_in_instability": {
+    "analytical_lam_c": 0.62996,
+    "analytical_v_c_kV": 22.616,
+    "l2_rel_error_pct": 0.3748,
+    "total_time_sec": 4.8
+  },
+  "3d_actuators": {
+    "bilayer_bending": {
+      "tip_uz_mm": -10.7544,
+      "max_von_mises": 3356.89,
+      "wall_time_sec": 20.04
+    },
+    "anisotropic_beam": {
+      "max_disp_mm": 7.9573,
+      "fiber_angle_deg": 30.0,
+      "converged": true,
+      "wall_time_sec": 502.1
+    },
+    "circular_membrane": {
+      "center_uz_mm": -1.802,
+      "max_von_mises": 2845.91,
+      "converged": false,
+      "wall_time_sec": 84.43
+    }
+  },
+  "ablations": {
+    "architecture_quadrature": {
+      "Dual MLP (Gauss-2)": {
+        "rel_error_pct": 0.6682,
+        "wall_time_sec": 0.28,
+        "num_quad_pts": 216
+      },
+      "Shared Trunk (Gauss-2)": {
+        "rel_error_pct": 0.118,
+        "wall_time_sec": 0.25,
+        "num_quad_pts": 216
+      },
+      "Dual + Fourier (Gauss-2)": {
+        "rel_error_pct": 2.8172,
+        "wall_time_sec": 0.35,
+        "num_quad_pts": 216
+      },
+      "Dual MLP (Trapezoidal)": {
+        "rel_error_pct": 0.1241,
+        "wall_time_sec": 0.39,
+        "num_quad_pts": 729
+      },
+      "Dual MLP (Gauss-3)": {
+        "rel_error_pct": 1.4197,
+        "wall_time_sec": 0.43,
+        "num_quad_pts": 729
+      }
+    },
+    "optimizers": {
+      "SGDA-Adam + Cosine": {
+        "rel_error_pct": 20.5012,
+        "wall_time_sec": 0.96
+      },
+      "Alternating Adam": {
+        "rel_error_pct": 17.9332,
+        "wall_time_sec": 1.87
+      },
+      "Hybrid Adam + L-BFGS": {
+        "rel_error_pct": 1.3855,
+        "wall_time_sec": 1.08
+      },
+      "L-BFGS Saddle-Point": {
+        "rel_error_pct": 0.6682,
+        "wall_time_sec": 0.28
+      }
+    }
+  },
+  "parametric_dem": {
+    "train_time_sec": 132.94,
+    "sweep_25_voltages_ms": 2.34,
+    "l2_rel_error_pct": 1.3317,
+    "max_rel_error_pct": 4.1608
+  },
+  "extended_geometries": {
+    "hollow_tube": {
+      "lam_hoop": 1.0737,
+      "lam_axial": 1.0736,
+      "thin_wall_analytical": 1.0742,
+      "rel_diff_pct": 0.05,
+      "converged": false,
+      "wall_time_sec": 13.01
+    },
+    "spherical_shell": {
+      "lam_pred": 1.0332,
+      "thin_wall_analytical": 1.0742,
+      "rel_diff_pct": 3.815,
+      "converged": false,
+      "wall_time_sec": 10.65
+    },
+    "plate_with_hole": {
+      "max_von_mises_Pa": 8745.89,
+      "far_field_von_mises_Pa": 2098.91,
+      "stress_concentration_factor": 4.167,
+      "converged": false,
+      "wall_time_sec": 28.31
+    },
+    "fiber_angle_morphing": {
+      "theta=0": {
+        "tip_uz_mm": -1.1844,
+        "tip_twist_delta_uz_mm": 0.0,
+        "converged": false,
+        "wall_time_sec": 23.42
+      },
+      "theta=30": {
+        "tip_uz_mm": -3.2954,
+        "tip_twist_delta_uz_mm": 1.3276,
+        "converged": false,
+        "wall_time_sec": 14.87
+      },
+      "theta=45": {
+        "tip_uz_mm": -3.5041,
+        "tip_twist_delta_uz_mm": 1.491,
+        "converged": false,
+        "wall_time_sec": 15.32
+      },
+      "theta=90": {
+        "tip_uz_mm": -10.2445,
+        "tip_twist_delta_uz_mm": 0.0,
+        "converged": false,
+        "wall_time_sec": 26.42
+      }
+    }
+  }
+}

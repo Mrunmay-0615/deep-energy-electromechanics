@@ -1,0 +1,35 @@
+problem: uniform_cube
+geometry:
+  kind: cuboid
+  xmin: 0.0
+  xmax: 1.0
+  ymin: 0.0
+  ymax: 1.0
+  zmin: 0.0
+  zmax: 1.0
+  nx: 5
+  ny: 5
+  nz: 5
+  quadrature: gauss2
+material:
+  model: gent
+  mu: 1.0
+  kappa: 10000.0
+  eps: 1.0
+  im: 4.0
+  voltage: 0.6
+network:
+  architecture: dual
+  u_hidden_dims: [32, 32, 32]
+  phi_hidden_dims: [24, 24]
+  activation: tanh
+solver:
+  method: hybrid_adam_lbfgs
+  epochs: 50
+  lr_u: 0.005
+  lr_phi: 0.005
+  phi_steps_per_u: 1
+  lbfgs_steps: 2000
+  lbfgs_lr: 1.0
+  dtype: float64
+  seed: 42

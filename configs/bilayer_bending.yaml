@@ -1,0 +1,35 @@
+problem: bilayer_bending
+geometry:
+  kind: cuboid
+  xmin: 0.0
+  xmax: 20.0
+  ymin: -2.0
+  ymax: 2.0
+  zmin: -0.5
+  zmax: 0.5
+  nx: 12
+  ny: 2
+  nz: 2
+  quadrature: gauss2
+material:
+  model: neo_hookean
+  mu: 10000.0
+  kappa: 10000000.0
+  eps: 44.27
+  voltage: 3.2
+network:
+  architecture: dual
+  u_hidden_dims: [16, 16]
+  phi_hidden_dims: [24, 24]
+  activation: tanh
+  enforce_y_symmetry: true
+solver:
+  method: bfgs
+  epochs: 0
+  lr_u: 0.003
+  lr_phi: 0.003
+  phi_steps_per_u: 2
+  lbfgs_steps: 2000
+  lbfgs_lr: 1.0
+  dtype: float64
+  seed: 42

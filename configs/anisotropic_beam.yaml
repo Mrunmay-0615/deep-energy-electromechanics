@@ -1,0 +1,37 @@
+problem: anisotropic_beam
+geometry:
+  kind: cuboid
+  xmin: 0.0
+  xmax: 40.0
+  ymin: -2.5
+  ymax: 2.5
+  zmin: -0.5
+  zmax: 0.5
+  nx: 15
+  ny: 2
+  nz: 2
+  quadrature: gauss2
+material:
+  model: anisotropic_rivlin
+  mu: 30000.0
+  kappa: 30000000.0
+  eps: 44.27
+  zeta1: 2.0
+  fiber_angle_deg: 30.0
+  voltage: 6.0
+network:
+  architecture: dual
+  u_hidden_dims: [20, 20]
+  phi_hidden_dims: [24, 24]
+  activation: tanh
+solver:
+  method: bfgs
+  kappa_warmup: 100.0
+  epochs: 0
+  lr_u: 0.003
+  lr_phi: 0.003
+  phi_steps_per_u: 1
+  lbfgs_steps: 24000
+  lbfgs_lr: 1.0
+  dtype: float64
+  seed: 42

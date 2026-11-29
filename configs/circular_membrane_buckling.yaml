@@ -1,0 +1,32 @@
+# Circular Membrane Buckling — VHB 4910 (Lee et al. 2024 Sec. 3.3.1 / Godaba et al. 2019)
+problem: circular_membrane
+geometry:
+  kind: cylinder
+  rmin: 0.0
+  rmax: 30.0
+  zmin: 0.0
+  zmax: 1.0
+  nx: 8
+  ny: 12
+  nz: 2
+  quadrature: gauss2
+material:
+  model: gent
+  mu: 4.3e+4
+  kappa: 4.3e+7
+  eps: 41.197662
+  im: 115.0
+  voltage: 12.0
+  body_force: [0.0, -9.4176, 0.0]
+network:
+  architecture: dual
+  u_hidden_dims: [20, 20]
+  phi_hidden_dims: [16, 16]
+  activation: tanh
+solver:
+  method: bfgs
+  kappa_warmup: 100.0
+  epochs: 0
+  lbfgs_steps: 3000
+  dtype: float64
+  seed: 42

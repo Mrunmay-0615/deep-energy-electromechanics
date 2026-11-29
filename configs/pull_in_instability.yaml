@@ -1,0 +1,33 @@
+problem: pull_in_instability
+geometry:
+  kind: cuboid
+  xmin: -2.5
+  xmax: 2.5
+  ymin: -2.5
+  ymax: 2.5
+  zmin: -0.5
+  zmax: 0.5
+  nx: 5
+  ny: 5
+  nz: 5
+  quadrature: gauss2
+material:
+  model: neo_hookean
+  mu: 67100.0
+  kappa: 1000000000.0
+  eps: 61.98
+  voltage: 18.0
+network:
+  architecture: dual
+  u_hidden_dims: [32, 32, 32]
+  phi_hidden_dims: [24, 24]
+  activation: tanh
+solver:
+  method: hybrid_adam_lbfgs
+  epochs: 400
+  lr_u: 0.005
+  lr_phi: 0.005
+  phi_steps_per_u: 1
+  lbfgs_steps: 60
+  dtype: float64
+  seed: 42

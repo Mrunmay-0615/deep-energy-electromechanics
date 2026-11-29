@@ -1,0 +1,118 @@
+{
+  "environment": {
+    "python": "3.10.18",
+    "torch": "2.5.0",
+    "numpy": "2.0.1",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "dtype": "float64"
+  },
+  "uniform_cube": {
+    "status": "validated",
+    "reference": "Analytical (Henann 2013)",
+    "dem_lam": 1.65526,
+    "ref_lam": 1.65487,
+    "stretch_rel_err_pct": 0.0236,
+    "full_field_l2_err_pct": 0.3465,
+    "mean_nodal_err_mm": 0.00176,
+    "n_pts": 3375,
+    "grad_norm_u": 0.019701,
+    "grad_norm_phi": 0.029823
+  },
+  "hollow_tube": {
+    "status": "validated",
+    "reference": "Thin-Wall Analytical",
+    "dem_lam_z": 1.08592,
+    "analytical_lam": 1.07417,
+    "rel_err_pct": 1.094,
+    "grad_norm_u": 0.016538,
+    "grad_norm_phi": 0.317182
+  },
+  "spherical_shell": {
+    "status": "validated",
+    "reference": "Thin-Wall Analytical",
+    "dem_lam": 1.07782,
+    "analytical_lam": 1.07417,
+    "rel_err_pct": 0.34,
+    "grad_norm_u": 0.24033,
+    "grad_norm_phi": 0.261537
+  },
+  "plate_with_hole": {
+    "status": "validated_discretization",
+    "reference": "Q2-SRI FEM (shared constitutive/kinematics, prescribed E)",
+    "energy_rel_err_pct": 0.033,
+    "scf": 3.71,
+    "fem_grad_norm": 0.0,
+    "grad_norm_u": 9.1e-05,
+    "grad_norm_phi": 5.2e-05,
+    "n_nodes": 351,
+    "full_field_l2_err_pct": 0.695,
+    "mean_nodal_err_mm": 0.00182,
+    "max_nodal_err_mm": 0.00754
+  },
+  "bilayer_bending": {
+    "status": "validated_discretization",
+    "reference": "Newton-Raphson Q2-SRI FEM (8x2x2, 425 nodes, prescribed E)",
+    "dem_tip_uz_mm": -10.7532,
+    "fem_tip_uz_mm": -10.4522,
+    "dem_energy": -0.0480544,
+    "fem_energy": -0.0480601,
+    "energy_rel_err_pct": 0.0119,
+    "fem_grad_norm": 5.748e-12,
+    "grad_norm_u": 0.055596,
+    "grad_norm_phi": 0.000533,
+    "n_nodes": 425,
+    "full_field_l2_err_pct": 4.26,
+    "mean_nodal_err_mm": 0.17379,
+    "max_nodal_err_mm": 0.38788
+  },
+  "anisotropic_bilayer_30deg": {
+    "status": "validated_discretization",
+    "reference": "Newton-Raphson Q2-SRI FEM (8x2x2, 425 nodes, prescribed E)",
+    "dem_energy": -0.0473916,
+    "fem_energy": -0.0474025,
+    "energy_rel_err_pct": 0.0229,
+    "fem_grad_norm": 2.971e-13,
+    "grad_norm_u": 0.038349,
+    "grad_norm_phi": 0.000386,
+    "n_nodes": 425,
+    "full_field_l2_err_pct": 7.657,
+    "mean_nodal_err_mm": 0.15525,
+    "max_nodal_err_mm": 0.4054
+  },
+  "stability_and_refinement": {
+    "multi_seed_V0.8_Im4": {
+      "seeds": [
+        42,
+        123,
+        7
+      ],
+      "errors_pct": [
+        0.0845,
+        0.0001,
+        0.0118
+      ],
+      "mean_err_pct": 0.0322,
+      "std_err_pct": 0.0373
+    },
+    "mesh_refinement_V0.8_Im4": {
+      "2x2x2": {
+        "quad_pts": 64,
+        "stretch_err_pct": 0.0741,
+        "grad_norm_u": 0.05512,
+        "grad_norm_phi": 0.017891
+      },
+      "3x3x3": {
+        "quad_pts": 216,
+        "stretch_err_pct": 0.0845,
+        "grad_norm_u": 0.055034,
+        "grad_norm_phi": 0.017618
+      },
+      "4x4x4": {
+        "quad_pts": 512,
+        "stretch_err_pct": 0.0836,
+        "grad_norm_u": 0.033068,
+        "grad_norm_phi": 0.020185
+      }
+    }
+  }
+}

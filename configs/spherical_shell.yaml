@@ -1,0 +1,29 @@
+problem: spherical_shell
+geometry:
+  kind: sphere
+  rmin: 1.0
+  rmax: 1.1
+  nx: 3
+  ny: 5
+  nz: 5
+  quadrature: gauss2
+material:
+  model: neo_hookean
+  mu: 1.0
+  kappa: 10000.0
+  eps: 1.0
+  voltage: 0.055
+network:
+  architecture: dual
+  u_hidden_dims: [24, 24, 24]
+  phi_hidden_dims: [20, 20]
+  activation: tanh
+solver:
+  method: hybrid_adam_lbfgs
+  epochs: 50
+  lr_u: 0.005
+  lr_phi: 0.005
+  lbfgs_steps: 2000
+  lbfgs_lr: 1.0
+  dtype: float64
+  seed: 42

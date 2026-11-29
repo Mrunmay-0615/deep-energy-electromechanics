@@ -1,0 +1,94 @@
+{
+  "environment": {
+    "python": "3.10.18",
+    "torch": "2.5.0",
+    "numpy": "2.0.1",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "dtype": "float64"
+  },
+  "anisotropic_bilayer_cond1": {
+    "theta=0deg": {
+      "tip_uy_mm": -0.426,
+      "tip_uz_mm": -11.746,
+      "max_disp_mm": 25.745,
+      "energy": -0.105097
+    },
+    "theta=15deg": {
+      "tip_uy_mm": 3.098,
+      "tip_uz_mm": -11.822,
+      "max_disp_mm": 25.814,
+      "energy": -0.105075
+    },
+    "theta=30deg": {
+      "tip_uy_mm": 5.935,
+      "tip_uz_mm": -13.942,
+      "max_disp_mm": 24.974,
+      "energy": -0.105013
+    },
+    "theta=45deg": {
+      "tip_uy_mm": 5.781,
+      "tip_uz_mm": -14.139,
+      "max_disp_mm": 21.236,
+      "energy": -0.104876
+    }
+  },
+  "helical_beam_cond3": {
+    "theta=0deg": {
+      "voltage_kV": 4.5,
+      "tip_uy_mm": -0.851,
+      "tip_uz_mm": -46.94,
+      "max_disp_mm": 103.034,
+      "energy": -0.030742
+    },
+    "theta=15deg": {
+      "voltage_kV": 6.0,
+      "tip_uy_mm": 23.508,
+      "tip_uz_mm": -4.128,
+      "max_disp_mm": 89.953,
+      "energy": -0.055933
+    },
+    "theta=30deg": {
+      "voltage_kV": 7.5,
+      "tip_uy_mm": 44.135,
+      "tip_uz_mm": -13.039,
+      "max_disp_mm": 75.253,
+      "energy": -0.090212
+    },
+    "theta=45deg": {
+      "voltage_kV": 8.5,
+      "tip_uy_mm": 38.905,
+      "tip_uz_mm": -20.339,
+      "max_disp_mm": 49.901,
+      "energy": -0.11926
+    }
+  },
+  "circular_membrane_buckling": {
+    "voltages_kV": [
+      2.0,
+      5.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      20.0
+    ],
+    "center_abs_uz_mm": [
+      1.558,
+      0.484,
+      3.264,
+      6.83,
+      8.945,
+      10.55,
+      12.357
+    ],
+    "max_abs_uz_mm": [
+      1.566,
+      0.485,
+      3.342,
+      6.842,
+      8.978,
+      10.554,
+      12.363
+    ]
+  }
+}

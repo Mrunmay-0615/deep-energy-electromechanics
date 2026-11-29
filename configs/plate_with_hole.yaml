@@ -1,0 +1,35 @@
+problem: plate_with_hole
+geometry:
+  kind: plate_with_hole
+  xmin: 0.0
+  xmax: 5.0
+  ymin: 0.0
+  ymax: 5.0
+  zmin: 0.0
+  zmax: 0.5
+  rmin: 1.5
+  rmax: 5.0
+  nx: 6
+  ny: 10
+  nz: 2
+  quadrature: gauss2
+material:
+  model: neo_hookean
+  mu: 10000.0
+  kappa: 1000000.0
+  eps: 44.27
+  voltage: 1.5
+network:
+  architecture: dual
+  u_hidden_dims: [32, 32, 32]
+  phi_hidden_dims: [24, 24]
+  activation: tanh
+solver:
+  method: hybrid_adam_lbfgs
+  epochs: 0
+  lr_u: 0.003
+  lr_phi: 0.003
+  lbfgs_steps: 6000
+  lbfgs_lr: 1.0
+  dtype: float64
+  seed: 42
